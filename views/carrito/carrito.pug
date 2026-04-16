@@ -1,0 +1,79 @@
+doctype html
+html
+  head
+    title Productos
+    link(rel="stylesheet", href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css")
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css')
+    link(rel="stylesheet", href="/styles.css") 
+  body
+    // Barra de navegación
+    nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.d-flex.align-items-center
+      .container
+        a.navbar-brand(href='/') Ecommerce
+        button.navbar-toggler(type='button', data-toggle='collapse', data-target='#navbarNav', aria-controls='navbarNav', aria-expanded='false', aria-label='Toggle navigation')
+          span.navbar-toggler-icon
+        #navbarNav.collapse.navbar-collapse
+          ul.navbar-nav.ml-auto
+            // Mostrar el nombre del usuario conectado si está autenticado
+            if usuarioAutenticado
+              li.nav-item
+                span.nav-link.text-white Bienvenido: #{usuarioAutenticado.nombre}
+
+            li.nav-item
+              a.nav-link.btn(href='/productos') Productos
+
+            // Mostrar el enlace de Usuarios solo si es admin
+            if esAdmin
+              li.nav-item
+                a.nav-link.btn(href='/usuarios') Usuarios
+
+            // Mostrar el botón de cerrar sesión solo si el usuario está autenticado
+            if usuarioAutenticado
+              li.nav-item
+                form(action='/cerrar-sesion', method='POST', style="display:inline")
+                  button.nav-link.btn.btn-danger(type="submit") Cerrar Sesión
+
+    .container.mt-5
+      block content
+        h1 Carrito de Compras
+        // Mostrar mensaje de error o éxito si está presente
+        if mensaje
+          div.alert.alert-danger
+            | #{mensaje}
+
+        if carrito.length === 0
+          p El carrito está vacío.
+        else
+          table
+            thead
+              tr
+                th Producto
+                th Cantidad
+                th 
+                th Precio
+                th Acción
+            tbody
+              each item in carrito
+                tr
+                  td #{item.nombre} 
+                  td
+                    span(class="mx-2") #{item.cantidad}
+                  td 
+                    // Formulario para actualizar cantidad
+                    form(action=`/carrito/actualizar/${item.productoId}`, method="POST", style="display:inline-block")
+                      // Campo de entrada para la cantidad
+                      input(type="number" name="cantidad" value="#{item.cantidad}" min="1" class="form-control form-control-sm" style="width: 60px; display: inline-block;")
+                      // Botón para modificar la cantidad
+                      button(type="submit" class="btn btn-outline-secondary btn-sm ml-2") Modificar
+
+                  td $#{(item.precio * item.cantidad).toFixed(2)}
+                  td
+                    form(action=`/carrito/eliminar/${item.productoId}`, method="POST")
+                      button(type="submit") Eliminar
+        a(href='/carrito/checkout') Proceder al Checkout
+
+      a(href='/', class='btn btn-secondary btn-lg w-100 mt-4') Regresar a Inicio
+
+    script(src="https://code.jquery.com/jquery-3.5.1.slim.min.js")
+    script(src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js")
+    script(src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js")

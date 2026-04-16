@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      - DB_HOST=db
+      - DB_USUARIO=envyllawliet
+      - DB_CONTRASENA=shuckle
+      - DB_NOMBRE=ecommerce
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: envyllawliet
+      POSTGRES_PASSWORD: shuckle
+    ports:
+      - "5432:5432"

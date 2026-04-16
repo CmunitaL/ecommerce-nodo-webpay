@@ -1,0 +1,12 @@
+#Dependencias
+node_modules/
+npm-debug.log
+
+.env
+
+#Archivos de sistema
+.DS_Store
+Thumbs.db
+
+#Docker
+pgdata/
