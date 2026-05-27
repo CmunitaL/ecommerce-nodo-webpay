@@ -1,8 +1,8 @@
-Nodo Commerce | Integración Webpay Plus 🛒
+Nodo Commerce | Integración Webpay Plus 
 Este es el backend de un ecommerce hecho con Node.js y Express, preparado para correr en contenedores con Docker y con una base de datos Postgres ya configurada. 
 El objetivo principal fue dejar lista la estructura para integrar pagos con Webpay Plus.
 
-Stack 🛠 
+Stack 
 Runtime: Node.js v18+
 Framework: Express
 ORM: Sequelize
@@ -11,12 +11,8 @@ Templates: Pug
 
 Infra: Docker & Docker Compose
 
-Setup 🏁 
+Setup 
 Variables de Entorno
-El sistema espera un archivo .env en la raíz (basado en .env.example).
-
-Importante: Para la conexión desde el contenedor de Node, el host de la base de datos debe ser db. No olvidar definir el SESSION_SECRET para el manejo de sesiones.
-
 Ejecución con Docker
 La aplicación utiliza wait-port para gestionar la dependencia de red con la base de datos. Para construir y levantar los servicios:
 
